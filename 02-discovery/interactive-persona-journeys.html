@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RouteLogic Velocity — Interactive persona journeys</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, sans-serif; color: #e8eef5; background: #0c1118; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1540px; margin: auto; padding: 28px 32px 48px; }
+    .eyebrow { color: #8c9aaa; font-size: 12px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 7px 0; font-size: clamp(24px, 3vw, 36px); letter-spacing: -.03em; }
+    .subtitle { margin: 0; color: #a4b0bf; line-height: 1.5; }
+    .persona-control { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+    label { color: #c9d6e2; font-size: 14px; font-weight: 700; }
+    select, button { font: inherit; }
+    select { min-width: 210px; padding: 10px 38px 10px 12px; color: #e8eef5; background: #1b2531; border: 1px solid #53677a; border-radius: 7px; cursor: pointer; }
+    .persona { display: flex; align-items: center; gap: 18px; margin: 16px 0 24px; padding: 18px; background: #151c26; border: 1px solid #303b48; border-radius: 12px; }
+    .avatar { display: grid; flex: 0 0 54px; height: 54px; place-items: center; color: #8bc7ff; background: #193958; border-radius: 50%; }
+    .avatar svg { width: 30px; height: 30px; }
+    .persona h2 { margin: 0 0 4px; font-size: 16px; }
+    .persona p { margin: 3px 0; color: #bdc8d4; font-size: 14px; line-height: 1.45; }
+    .persona .misery { color: #ffc078; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 20px 0 12px; }
+    .toolbar h2 { margin: 0; font-size: 18px; }
+    .toolbar p { margin: 4px 0 0; color: #a4b0bf; font-size: 13px; }
+    .reset { padding: 9px 13px; color: #d7e1eb; background: #1b2531; border: 1px solid #405061; border-radius: 7px; cursor: pointer; }
+    button:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid #ffcf69; outline-offset: 3px; }
+    .scroll { overflow-x: auto; padding-bottom: 8px; }
+    .blueprint { min-width: 1050px; }
+    .row { display: grid; grid-template-columns: 140px repeat(4, minmax(0, 1fr)); gap: 7px; margin-bottom: 7px; }
+    .lane { display: flex; align-items: center; padding: 10px 8px 10px 0; color: #99a8b7; font-size: 11px; font-weight: 700; letter-spacing: .08em; line-height: 1.35; text-transform: uppercase; }
+    .cell { min-width: 0; padding: 12px; background: #151c26; border: 1px solid #303b48; border-radius: 7px; font-size: 13px; line-height: 1.5; }
+    .cell.selected { border-color: #8cc9ff; background: #1a2a3a; box-shadow: inset 0 0 0 1px #8cc9ff; }
+    .stage { display: flex; flex-direction: column; min-height: 155px; padding: 0; overflow: hidden; color: #e8eef5; text-align: left; background: #151c26; border: 1px solid #394858; border-top: 4px solid var(--accent); border-radius: 8px; cursor: pointer; }
+    .stage:hover { background: #1d2937; }
+    .stage[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
+    .illustration { display: flex; align-items: center; justify-content: center; height: 76px; color: var(--accent); background: linear-gradient(135deg, #1d3043, #111b26); }
+    .illustration svg { width: 54px; height: 54px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .stage-copy { padding: 10px 12px 12px; }
+    .stage-copy small { display: block; margin-bottom: 4px; color: #a4b0bf; font-size: 11px; }
+    .stage-copy strong { color: var(--accent); font-size: 14px; }
+    .feeling { color: #b6e4c1; }
+    .pain { color: #ffb3ae; background: #281c20; border-color: #633d42; }
+    .chips span { display: inline-block; margin: 2px 3px 2px 0; padding: 3px 7px; color: #d2dce7; background: #27313e; border: 1px solid #3a4857; border-radius: 20px; font-size: 11px; }
+    .separator { margin: 14px 0 8px 147px; color: #8493a3; border-top: 1px dashed #46515d; font-size: 10px; font-weight: 700; letter-spacing: .1em; padding-top: 6px; text-transform: uppercase; }
+    .detail { margin: 16px 0; padding: 18px 20px; background: #172433; border: 1px solid #3b5f7c; border-radius: 9px; }
+    .detail h2 { margin: 0 0 7px; font-size: 17px; }
+    .detail p { margin: 6px 0; color: #c3d1df; font-size: 14px; line-height: 1.5; }
+    .advantages { padding: 18px 20px; margin-top: 18px; background: #11281d; border: 1px solid #2f6744; border-radius: 9px; }
+    .advantages h2, details summary { margin: 0; color: #8ed4a1; font-size: 16px; font-weight: 700; }
+    .advantages ol { padding-left: 20px; margin-bottom: 0; }
+    .advantages li, details p, details li { margin: 6px 0; color: #c4d2cb; font-size: 14px; line-height: 1.5; }
+    details { margin-top: 12px; padding: 16px 20px; background: #151c26; border: 1px solid #303b48; border-radius: 9px; }
+    details summary { color: #d7e2ee; cursor: pointer; }
+    details p, details li { color: #b5c3d0; }
+    .footer { margin-top: 18px; color: #a4b0bf; font-size: 13px; line-height: 1.5; }
+    a { color: #95cdff; }
+    @media (max-width: 700px) {
+      main { padding: 20px 16px 36px; }
+      .toolbar, .persona { align-items: flex-start; }
+    }
+    @media print {
+      @page { size: landscape; margin: 8mm; }
+      :root { color-scheme: light; color: #17212b; background: white; }
+      main { max-width: none; padding: 0; }
+      .scroll { overflow: visible; }
+      .blueprint { min-width: 0; }
+      .row { grid-template-columns: 95px repeat(4, minmax(0, 1fr)); }
+      .cell, .stage, .persona, .advantages { color: #17212b; background: white; border-color: #a9b5c2; }
+      .cell, .persona p, .lane, .stage-copy small, .stage-copy strong, .advantages li { color: #17212b; }
+      .cell { font-size: 9px; padding: 6px; }
+      .stage { min-height: 65px; }
+      .illustration { display: none; }
+      .separator { margin-left: 100px; color: #48596a; }
+      .detail, .reset, details, .toolbar p { display: none; }
+      .advantages { padding: 8px; }
+      select { color: #17212b; background: white; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">RouteLogic Velocity · Interactive service blueprint</div>
+    <h1>Two perspectives, one delivery journey</h1>
+    <p class="subtitle">Explore the frontline experience, cross-role handoffs and supporting systems.</p>
+    <div class="persona-control">
+      <label for="persona">Choose a persona</label>
+      <select id="persona" disabled>
+        <option value="dispatcher">Fleet dispatcher</option>
+        <option value="driver">Delivery driver</option>
+      </select>
+    </div>
+    <noscript><p>This interactive blueprint requires JavaScript. View the <a href="journey-map.html">dispatcher journey</a> or <a href="driver-journey-map.html">driver journey</a> instead.</p></noscript>
+    <div id="journey" hidden>
+      <section class="persona" aria-label="Selected persona">
+        <div class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="16" cy="11" r="5"/><path d="M6 27c0-6 4-9 10-9s10 3 10 9"/></svg>
+        </div>
+        <div>
+          <h2 id="persona-title"></h2>
+          <p><strong>Goal:</strong> <span id="persona-goal"></span></p>
+          <p class="misery"><strong>Today's friction:</strong> <span id="persona-friction"></span></p>
+        </div>
+      </section>
+      <div class="toolbar">
+        <div>
+          <h2>Explore the journey</h2>
+          <p>Select a stage to highlight its blueprint and reveal evidence and questions. On smaller screens, scroll the blueprint sideways.</p>
+        </div>
+        <button class="reset" type="button" id="reset">Show all</button>
+      </div>
+      <div class="scroll" role="region" aria-label="Selected persona journey service blueprint" tabindex="0">
+        <div class="blueprint" id="blueprint"></div>
+      </div>
+      <section class="detail" id="stage-detail" aria-live="polite"></section>
+      <section class="advantages">
+        <h2>Three potential advantages over manual workarounds</h2>
+        <ol id="advantages"></ol>
+      </section>
+      <details>
+        <summary>Evidence, assumptions and strategic tensions</summary>
+        <p>These are proposed experiences—not existing capabilities or measured results. Emotions, touchpoints and benefits need validation with both drivers and dispatchers.</p>
+        <ul>
+          <li>Offline information may be stale; pending is not delivered or acknowledged.</li>
+          <li>Fewer steps must not remove necessary proof, accessibility or enterprise controls.</li>
+          <li>Sub-five-second synchronization, 30% fewer clicks and zero data loss are not established results.</li>
+        </ul>
+        <p>See the <a href="driver-journey-map.html">consolidated driver journey and critical review</a>, <a href="journey-map.html">dispatcher journey</a>, and <a href="ai-synthesis.md">AI synthesis</a>.</p>
+      </details>
+      <p class="footer">Working draft · The fleet dispatcher is the primary exercise persona; the driver is the connected perspective. Recovery may be needed at any stage.</p>
+    </div>
+  </main>
+  <script>
+    const journeys = {
+      dispatcher: {
+        title: 'Fleet dispatcher · connected persona: delivery driver',
+        goal: 'Keep deliveries on track by coordinating changes and knowing which stops are complete.',
+        friction: 'Route changes can reach drivers late, and dashboard updates can lag, forcing manual checks.',
+        actionLabel: 'Dispatcher action → benefit',
+        touchpointLabel: 'What the dispatcher sees and touches',
+        handoffLabel: 'Driver handoff',
+        advantages: [
+          'One operational view: changes and status context together may reduce cross-channel checks.',
+          'Visible handoff: delivery and driver acknowledgment shown separately may reduce uncertainty.',
+          'Clear exceptions: pending or failed updates may enable more targeted follow-up.'
+        ],
+        stages: [
+          {
+            title: 'Spot a change', timing: 'Stage 01', icon: 'overview',
+            feeling: 'Oriented · knows which information may be stale.',
+            action: 'Review route and status freshness → identify work needing attention.',
+            touchpoints: ['Route overview', 'Status freshness', 'Exceptions'],
+            handoff: 'Driver status appears when reported; stale information is distinguished from confirmed updates.',
+            support: 'Status synchronization, timestamps and clear freshness indicators.',
+            pain: 'Completed stops may remain “in progress” for 20–60 minutes · BUG-2072.',
+            evidence: 'Driver status updates can lag 20–60 minutes on the dispatcher dashboard (BUG-2072; UXR-09).',
+            validate: 'What status information and freshness indicators does a dispatcher need to act confidently?'
+          },
+          {
+            title: 'Reassign the work', timing: 'Stage 02', icon: 'route',
+            feeling: 'Focused · can act without navigating unrelated features.',
+            action: 'Choose a driver and send the change → keep the route moving.',
+            touchpoints: ['Reassign route', 'Driver selection', 'Change summary'],
+            handoff: 'Driver receives the change when available and can review the new assignment.',
+            support: 'A focused reassignment flow and a trackable route-change delivery.',
+            pain: 'Route changes can take 8–15 minutes to reach drivers · BUG-2044.',
+            evidence: 'Route reassignments take 8–15 minutes to reach drivers, with no route-change notification (BUG-2044; UXR-02).',
+            validate: 'Which reassignment steps are required, and how should changes reach an offline driver?'
+          },
+          {
+            title: 'Verify the handoff', timing: 'Stage 03', icon: 'check',
+            feeling: 'Informed · sees pending or failed delivery instead of assuming success.',
+            action: 'Check delivery and driver acknowledgment → know whether the handoff succeeded.',
+            touchpoints: ['Delivery state', 'Acknowledgment', 'Follow-up'],
+            handoff: 'Driver reviews and acknowledges the change; unacknowledged updates remain visible.',
+            support: 'Separate states for pending, device delivery and driver acknowledgment.',
+            pain: 'Delayed changes and missing notifications leave the dispatcher uncertain.',
+            evidence: 'Drivers may act on an old route because reassignments are delayed and no route-change notification is sent (BUG-2044; UXR-02).',
+            validate: 'When is a call still necessary, and what happens if the driver does not acknowledge?'
+          },
+          {
+            title: 'Follow through', timing: 'Stage 04', icon: 'recover',
+            feeling: 'Confident when confirmed · alerted when further action is needed.',
+            action: 'Monitor updated stops or unresolved handoffs → follow up where needed.',
+            touchpoints: ['Delivery outcomes', 'Pending updates', 'Exceptions'],
+            handoff: 'Driver reports a delivery or exception; offline and pending updates are not mistaken for confirmation.',
+            support: 'Outcome updates, freshness indicators and visible unresolved handoffs.',
+            pain: 'Stale statuses and disconnected messages obscure operational reality · BUG-2072.',
+            evidence: 'Completed stops may remain “in progress” for 20–60 minutes on the dashboard (BUG-2072; UXR-09).',
+            validate: 'How should delayed outcomes, upload failures and conflicting updates be surfaced?'
+          }
+        ]
+      },
+      driver: {
+        title: 'Delivery driver · connected persona: fleet dispatcher',
+        goal: 'Complete the route with current instructions and reliable delivery records.',
+        friction: 'Buried actions, stale route changes, offline gaps and silent upload failures push drivers toward workarounds.',
+        actionLabel: 'Driver action → benefit',
+        touchpointLabel: 'What the driver sees and touches',
+        handoffLabel: 'Dispatcher handoff',
+        advantages: [
+          'Clearer handoffs: visible assignment and acknowledgment states may reduce checking calls.',
+          'Less repeated work: recoverable data and upload status may reduce reconstruction and retakes.',
+          'Shared operational picture: status and freshness may reduce manual cross-channel checks.'
+        ],
+        stages: [
+          {
+            title: 'Start the route', timing: 'Stage 01', icon: 'overview',
+            feeling: 'Prepared · knows whether route information is current.',
+            action: 'Open the route → see available stops and instructions without searching menus.',
+            touchpoints: ['Route overview', 'Freshness', 'Start route'],
+            handoff: 'Dispatcher sees reported route status and can distinguish stale data from confirmed updates.',
+            support: 'Available route data, clear freshness and a direct route entry point.',
+            pain: 'Buried Start Route and missing offline stop lists · BUG-2079 / 2050.',
+            evidence: 'Start Route is buried (BUG-2079); stop lists do not load offline (BUG-2050).',
+            validate: 'When should a saved route be available, and how should its age be shown?'
+          },
+          {
+            title: 'Receive an adjustment', timing: 'Stage 02 · when changes occur', icon: 'route',
+            feeling: 'Informed · can distinguish new instructions from old ones.',
+            action: 'Review and acknowledge a change → understand the updated assignment.',
+            touchpoints: ['Change alert', 'Updated route', 'Acknowledge'],
+            handoff: 'Dispatcher sees pending, delivered and acknowledged states separately and follows up if needed.',
+            support: 'Change delivery and acknowledgment tracking, with pending states visible.',
+            pain: 'Reassignments take 8–15 minutes, without notifications · BUG-2044.',
+            evidence: 'Reassignments take 8–15 minutes to reach drivers without notification (BUG-2044; UXR-02).',
+            validate: 'How should delivery to the device differ from driver acknowledgment, especially offline?'
+          },
+          {
+            title: 'Complete or report', timing: 'Stage 03 · at a stop', icon: 'check',
+            feeling: 'Focused · understands what evidence is required.',
+            action: 'Record delivery or an exception → communicate the outcome with fewer steps.',
+            touchpoints: ['Record outcome', 'Required proof', 'Report exception'],
+            handoff: 'Dispatcher sees the reported outcome and its freshness, and acts on unresolved exceptions.',
+            support: 'Accessible completion and exception flows, respecting required proof.',
+            pain: 'Three taps across three screens; failed delivery is hard to find · BUG-2055 / UXR-08.',
+            evidence: 'Marking delivered takes three taps across three screens (BUG-2055); failed-delivery reporting is hard to find (UXR-08).',
+            validate: 'Which proof and compliance steps are required, and which actions can safely be simplified?'
+          },
+          {
+            title: 'Recover and continue', timing: 'Stage 04 · whenever needed', icon: 'recover',
+            feeling: 'Reassured when saved · aware of pending or stale data.',
+            action: 'Restore available route data and check upload status → resume with less rework.',
+            touchpoints: ['Saved route', 'Upload status', 'Retry / follow-up'],
+            handoff: 'Dispatcher sees last known status and unresolved updates, not a false confirmation.',
+            support: 'Local recovery, pending-upload visibility and retry handling to validate.',
+            pain: 'Crashes and silent photo-upload failures · BUG-2031 / 2061.',
+            evidence: 'Large routes can crash on Android 12/13; proof photos can fail silently (BUG-2031 / 2061).',
+            validate: 'How will retries and conflicting updates be handled without duplicates or false confirmation?'
+          }
+        ]
+      }
+    };
+
+    const icons = {
+      overview: '<rect x="18" y="6" width="28" height="52" rx="5"/><path d="M25 19h14M25 25h10M29 36l10 6-10 6z"/>',
+      route: '<path d="M7 39h35l6-11h7l3 11v9H7zM14 39l5-12h24M21 48a4 4 0 1 1-8 0M51 48a4 4 0 1 1-8 0"/><path d="M22 17h17M34 12l5 5-5 5"/>',
+      check: '<path d="M10 24l22-12 22 12v23L32 59 10 47zM10 24l22 12 22-12M32 36v23M21 18l22 12"/><path d="M25 7l4 4 8-8"/>',
+      recover: '<path d="M17 45a12 12 0 0 1 1-24 15 15 0 0 1 28-2 12 12 0 0 1 1 24"/><path d="M32 26v28M23 45l9 9 9-9"/>'
+    };
+    const accents = ['#70bcff', '#70d795', '#f7c35d', '#bd99ff'];
+    const selector = document.getElementById('persona');
+    const blueprint = document.getElementById('blueprint');
+    const detail = document.getElementById('stage-detail');
+
+    function element(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function addRow(label, key, className = '') {
+      const row = element('div', 'row');
+      row.append(element('div', 'lane', label));
+      journeys[selector.value].stages.forEach((stage, index) => {
+        const cell = element('div', `cell ${className}`.trim());
+        cell.dataset.stage = String(index);
+        if (Array.isArray(stage[key])) {
+          stage[key].forEach(value => cell.append(element('span', '', value)));
+        } else {
+          cell.textContent = stage[key];
+        }
+        row.append(cell);
+      });
+      blueprint.append(row);
+    }
+
+    function addSeparator(text) {
+      blueprint.append(element('div', 'separator', text));
+    }
+
+    function selectStage(index) {
+      const selected = index === null ? null : journeys[selector.value].stages[index];
+      blueprint.querySelectorAll('.stage').forEach(button => {
+        button.setAttribute('aria-pressed', String(Number(button.dataset.choice) === index));
+      });
+      blueprint.querySelectorAll('.cell').forEach(cell => {
+        cell.classList.toggle('selected', Number(cell.dataset.stage) === index);
+      });
+      detail.replaceChildren();
+      detail.append(element('h2', '', selected ? `${selected.timing} · ${selected.title}` : 'Stage details'));
+      if (selected) {
+        const evidence = element('p');
+        evidence.append(element('strong', '', 'Evidence: '), document.createTextNode(selected.evidence));
+        const validate = element('p');
+        validate.append(element('strong', '', 'Validate: '), document.createTextNode(selected.validate));
+        detail.append(evidence, validate);
+      } else {
+        detail.append(element('p', '', 'Choose a stage above to explore the supporting evidence and questions to validate.'));
+      }
+    }
+
+    function renderJourney() {
+      const journey = journeys[selector.value];
+      document.getElementById('persona-title').textContent = journey.title;
+      document.getElementById('persona-goal').textContent = journey.goal;
+      document.getElementById('persona-friction').textContent = journey.friction;
+      blueprint.replaceChildren();
+
+      const stages = element('div', 'row');
+      stages.append(element('div', 'lane', 'Stage'));
+      journey.stages.forEach((stage, index) => {
+        const button = element('button', 'stage');
+        button.type = 'button';
+        button.dataset.choice = String(index);
+        button.style.setProperty('--accent', accents[index]);
+        button.setAttribute('aria-pressed', 'false');
+        button.setAttribute('aria-controls', 'stage-detail');
+        const illustration = element('span', 'illustration');
+        illustration.setAttribute('aria-hidden', 'true');
+        illustration.innerHTML = `<svg viewBox="0 0 64 64">${icons[stage.icon]}</svg>`;
+        const copy = element('span', 'stage-copy');
+        copy.append(element('small', '', stage.timing), element('strong', '', stage.title));
+        button.append(illustration, copy);
+        button.addEventListener('click', () => selectStage(index));
+        stages.append(button);
+      });
+      blueprint.append(stages);
+      addRow('Internal state · hypotheses', 'feeling', 'feeling');
+      addRow(journey.actionLabel, 'action');
+      addSeparator('Line of interaction · proposed touchpoints');
+      addRow(journey.touchpointLabel, 'touchpoints', 'chips');
+      addSeparator('Line of visibility · connected persona');
+      addRow(journey.handoffLabel, 'handoff');
+      addSeparator('Line of internal interaction · proposed support');
+      addRow('Supporting systems', 'support');
+      addRow('Pain point addressed', 'pain', 'pain');
+
+      const advantages = document.getElementById('advantages');
+      advantages.replaceChildren(...journey.advantages.map(value => element('li', '', value)));
+      selectStage(null);
+    }
+
+    selector.addEventListener('change', renderJourney);
+    document.getElementById('reset').addEventListener('click', () => selectStage(null));
+    renderJourney();
+    selector.disabled = false;
+    document.getElementById('journey').hidden = false;
+  </script>
+</body>
+</html>

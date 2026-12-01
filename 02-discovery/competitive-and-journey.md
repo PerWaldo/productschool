@@ -6,14 +6,16 @@
 
 ## Responses
 
-- **Role, who are you solving for?:** Fleet dispatcher coordinating drivers and route changes. The driver is a related persona to incorporate later from colleagues' work.
+- **Role, who are you solving for?:** Fleet dispatcher coordinating drivers and route changes. The driver is a related persona; colleagues' concepts are consolidated in the [driver journey](driver-journey-map.html).
 - **Goal, what is this user ultimately trying to achieve?:** Keep deliveries on track by coordinating route changes and knowing which stops have actually been completed.
 - **Friction, the main barrier (moment of misery) stopping them:** A route reassignment may reach the driver 8–15 minutes late, while delivery status may lag 20–60 minutes on the dashboard. The dispatcher cannot confidently tell whether a driver has the latest assignment or whether a stop is complete.
 - **External tools the user is forced to use:** Texts, WhatsApp and phone calls are potential ways to coordinate outside RouteLogic; the synthesis reports messages and other manual workarounds, but does not establish which channel this dispatcher uses for every reassignment.
 - **The process, the 3–5 manual steps they take:** Draft sequence to validate: (1) notice a change or inconsistent status; (2) check the dashboard and try to reassign the route; (3) contact the driver outside the product; (4) confirm the current assignment or delivery status; (5) reconcile the information with RouteLogic as updates arrive.
 - **Core frustration, where the process feels most "broken":** After sending a reassignment, the dispatcher cannot rely on the driver seeing it promptly; delayed status updates also make the dashboard an uncertain source of truth.
 - **The evidence, a quote or behavior from the research:** Reassignments take 8–15 minutes to reach drivers, with no route-change notification (BUG-2044; UXR-02). Driver status updates can lag 20–60 minutes on the dispatcher dashboard (BUG-2072; UXR-09). The synthesis also reports texts, WhatsApp and other manual backups; it does not document the exact five-step sequence above.
-- **Journey map, a shareable link or the map file you committed:** [Future-state dispatcher journey map](journey-map.html) — working draft.
+- **Journey map, a shareable link or the map file you committed:** [Interactive dispatcher and driver journey](interactive-persona-journeys.html) — working draft; select a persona to explore its stages.
+
+Open the HTML file in a browser to use the persona selector; GitHub's file view may show its source rather than run it. The separate [dispatcher journey](journey-map.html) and [consolidated driver journey](driver-journey-map.html) remain available. Their shared handoffs—route-change delivery, driver acknowledgment, outcome updates and offline recovery—are proposals to validate with both roles.
 
 ## Opportunity gap
 

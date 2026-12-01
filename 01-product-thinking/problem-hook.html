@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RouteLogic Velocity — Problem hook and value proposition</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f6f2; color: #23332e; font-family: Arial, Helvetica, sans-serif; }
+    main { max-width: 1100px; margin: auto; padding: 38px; }
+    .eyebrow { color: #476c5a; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 10px 0; font-size: 34px; }
+    .intro, p, li { line-height: 1.55; }
+    .intro { color: #4c6258; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+    section { padding: 22px; background: white; border: 1px solid #d6e1d8; border-radius: 9px; }
+    section h2 { margin: 0 0 12px; color: #476c5a; font-size: 16px; }
+    section p { margin: 0; }
+    .highlight { background: #e7f0e9; border-top: 4px solid #659a7d; }
+    .wide { grid-column: 1 / -1; }
+    .note { margin-top: 12px; color: #52645b; font-size: 14px; }
+    ul { padding-left: 20px; margin: 0; }
+    li + li { margin-top: 8px; }
+    a { color: #315f49; }
+    @media (max-width: 700px) {
+      main { padding: 22px; }
+      h1 { font-size: 27px; }
+      .grid { grid-template-columns: 1fr; }
+      .wide { grid-column: auto; }
+    }
+    @media print {
+      @page { margin: 12mm; }
+      body { background: white; }
+      main { padding: 0; }
+      h1 { font-size: 26px; }
+      .grid { gap: 10px; margin-top: 12px; }
+      section { padding: 12px; break-inside: avoid; }
+      section h2 { font-size: 13px; margin-bottom: 6px; }
+      p, li { font-size: 11px; line-height: 1.35; }
+      .note { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Module 1 · Product thinking · Working draft</div>
+    <h1>RouteLogic Velocity</h1>
+    <p class="intro">Problem hook and value proposition · B2B logistics</p>
+    <div class="grid">
+      <section>
+        <h2>Strategic crisis</h2>
+        <p>If RouteLogic does not address unreliable frontline workflows over the next 12 months, drivers and coordinators may increasingly rely on workarounds while enterprise customers evaluate alternatives, putting adoption, renewals and competitive position at risk.</p>
+        <p class="note">The scale and timing of the commercial risk still need validation.</p>
+      </section>
+      <section>
+        <h2>Moment of misery</h2>
+        <p>A coordinator reassigns a route, but the change can take 8–15 minutes to reach the driver; the driver may continue on the old route, and the two must use messages or calls to coordinate. Delivery status can also lag on the dashboard, leaving the coordinator unsure what has actually happened.</p>
+      </section>
+      <section class="highlight">
+        <h2>Problem hook</h2>
+        <p>RouteLogic must restore trust in frontline delivery workflows before drivers and coordinators' reliance on workarounds further undermines adoption and puts enterprise renewals at risk.</p>
+      </section>
+      <section class="highlight">
+        <h2>Value proposition</h2>
+        <p>For <strong>drivers and logistics coordinators</strong>, RouteLogic Velocity aims to make <strong>route changes, delivery completion and status updates easier to act on and more dependable</strong>, reducing the need for manual workarounds while preserving the enterprise capabilities customers rely on—urgent because frontline friction is already contributing to competitor evaluation and renewal concern.</p>
+      </section>
+      <section class="wide">
+        <h2>Evidence and what still needs validation</h2>
+        <ul>
+          <li>Route reassignments can take 8–15 minutes (BUG-2044; UXR-02); dashboard status can lag 20–60 minutes (BUG-2072; UXR-09).</li>
+          <li>Five of seven focus-group participants kept paper manifests as backup (UXR-12); this small sample does not establish customer-wide prevalence.</li>
+          <li>Enterprise feedback reports competitor evaluation and renewal concern (UXR-04; UXR-10). Affected accounts, timing and any link to churn still need validation.</li>
+          <li>Choose a focal workflow and test whether it reduces delays and workarounds without losing enterprise capabilities.</li>
+        </ul>
+        <p class="note">Sources: <a href="problem-hook.md">problem hook</a>, <a href="../02-discovery/ai-synthesis.md">AI synthesis</a> and <a href="strategic-map.html">discovery map</a>. The finalized hypothesis remains for Module 3.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

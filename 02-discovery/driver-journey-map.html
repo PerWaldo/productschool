@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RouteLogic Velocity — Consolidated driver journey</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f6f2; color: #23332e; font-family: Arial, Helvetica, sans-serif; }
+    main { max-width: 1500px; margin: auto; padding: 38px; }
+    .eyebrow { color: #476c5a; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 10px 0; font-size: 34px; }
+    p { line-height: 1.5; }
+    .intro, .note { color: #4c6258; }
+    .context { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0; }
+    .tag { padding: 9px 13px; background: #e1ece4; border-radius: 6px; font-size: 14px; }
+    .baseline { padding: 17px 20px; background: #fff3da; border-left: 4px solid #d5a74d; }
+    .baseline p { margin: 5px 0 0; }
+    h2 { margin: 30px 0 12px; font-size: 21px; }
+    .timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 0; list-style: none; }
+    .stage, .review article { background: white; border: 1px solid #d6e1d8; border-radius: 9px; padding: 18px; }
+    .stage { border-top: 5px solid #659a7d; }
+    .number { display: inline-block; padding: 5px 9px; border-radius: 5px; background: #e1efe4; color: #315d46; font-size: 13px; font-weight: 700; }
+    h3 { margin: 13px 0; font-size: 18px; }
+    dl { margin: 0; }
+    dt { color: #587264; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    dd { margin: 4px 0 15px; font-size: 14px; line-height: 1.4; }
+    dd:last-child { margin-bottom: 0; }
+    .advantages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0; list-style: none; }
+    .advantages li { padding: 14px 16px; background: #e8f1ea; border-radius: 7px; line-height: 1.4; }
+    .review { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .review article h3 { margin: 0 0 8px; }
+    .review article p { margin: 0; font-size: 14px; }
+    .note { font-size: 14px; }
+    .questions { padding: 17px 20px; background: #f9e6e9; border-radius: 7px; }
+    .questions ul { margin-bottom: 0; }
+    li { line-height: 1.5; }
+    a { color: #315f49; }
+    @media (max-width: 900px) {
+      main { padding: 24px; }
+      .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .advantages { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      h1 { font-size: 27px; }
+      .timeline, .review { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { size: landscape; margin: 10mm; }
+      body { background: white; }
+      main { max-width: none; padding: 0; }
+      .timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .advantages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stage, .review article { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Module 2 · Discovery · Consolidated working draft</div>
+    <h1>A dependable delivery journey</h1>
+    <p class="intro">Four driver concepts combined into one future state, connected to the fleet dispatcher's journey.</p>
+    <div class="context">
+      <span class="tag"><strong>Journey persona:</strong> Delivery driver</span>
+      <span class="tag"><strong>Goal:</strong> Complete the route with current instructions and reliable records</span>
+      <span class="tag"><strong>Connected persona:</strong> Fleet dispatcher</span>
+    </div>
+    <section class="baseline">
+      <strong>Current baseline · workarounds fill the gaps</strong>
+      <p>Drivers face buried actions, delayed route changes, offline gaps and silent photo failures. Research describes texts, screenshots and paper manifests as workarounds. The exact sequence varies and needs validation.</p>
+    </section>
+
+    <h2>Future-state driver journey · four stages</h2>
+    <p class="note">Recovery is a cross-cutting path: it can occur at any stage, not only after delivery. Emotional states and all proposed capabilities are hypotheses.</p>
+    <ol class="timeline">
+      <li class="stage">
+        <span class="number">01</span>
+        <h3>Start the route</h3>
+        <dl>
+          <dt>Driver action → benefit</dt>
+          <dd>Open the route → see available stops and instructions without searching menus.</dd>
+          <dt>Internal state</dt>
+          <dd>Prepared; understands whether route information is current.</dd>
+          <dt>Pain point addressed</dt>
+          <dd>Start Route is buried; stop lists may not load offline.</dd>
+          <dt>Dispatcher handoff</dt>
+          <dd>See route status when reported; distinguish stale data from confirmed updates.</dd>
+        </dl>
+      </li>
+      <li class="stage">
+        <span class="number">02 · When a route changes</span>
+        <h3>Receive an adjustment</h3>
+        <dl>
+          <dt>Driver action → benefit</dt>
+          <dd>Review and acknowledge a change → understand the updated assignment.</dd>
+          <dt>Internal state</dt>
+          <dd>Informed; can distinguish new instructions from older ones.</dd>
+          <dt>Pain point addressed</dt>
+          <dd>Reassignments arrive late without a route-change notification.</dd>
+          <dt>Dispatcher handoff</dt>
+          <dd>See pending, delivered and acknowledged states separately; follow up if needed.</dd>
+        </dl>
+      </li>
+      <li class="stage">
+        <span class="number">03 · At a stop</span>
+        <h3>Complete or report</h3>
+        <dl>
+          <dt>Driver action → benefit</dt>
+          <dd>Record delivery or an exception → communicate the outcome with fewer steps.</dd>
+          <dt>Internal state</dt>
+          <dd>Focused; understands what evidence is required and what was recorded.</dd>
+          <dt>Pain point addressed</dt>
+          <dd>Delivery completion spans screens; failed-delivery reporting is hard to find.</dd>
+          <dt>Dispatcher handoff</dt>
+          <dd>See the reported outcome and its freshness; act on unresolved exceptions.</dd>
+        </dl>
+      </li>
+      <li class="stage">
+        <span class="number">04 · Whenever needed</span>
+        <h3>Recover and continue</h3>
+        <dl>
+          <dt>Driver action → benefit</dt>
+          <dd>Restore available route data and check upload status → resume with less rework.</dd>
+          <dt>Internal state</dt>
+          <dd>Reassured when saved; aware when information is pending or stale.</dd>
+          <dt>Pain point addressed</dt>
+          <dd>Crashes, missing offline stops and silent photo failures disrupt work.</dd>
+          <dt>Dispatcher handoff</dt>
+          <dd>See last known status and unresolved updates, not a false confirmation.</dd>
+        </dl>
+      </li>
+    </ol>
+
+    <h2>Potential advantages over the manual workaround</h2>
+    <ul class="advantages">
+      <li><strong>Clearer handoffs</strong><br>Visible change and acknowledgment states may reduce calls to check assignments.</li>
+      <li><strong>Less repeated work</strong><br>Recoverable route data and visible upload status may reduce reconstruction and retakes.</li>
+      <li><strong>Shared operational picture</strong><br>Outcome and freshness information may reduce manual status checks.</li>
+    </ul>
+
+    <h2>Critical review of the four concepts</h2>
+    <div class="review">
+      <article>
+        <h3>1 · Diego's service blueprint</h3>
+        <p><strong>Keep:</strong> Driver–dispatcher handoffs, delivery acknowledgments and upload recovery. <strong>Challenge:</strong> “Under five seconds,” “nothing lost,” fixed bugs and positive emotions are unvalidated targets, not evidence. One-tap completion must still meet proof and compliance requirements.</p>
+      </article>
+      <article>
+        <h3>2 · Detect → understand → act → resolve</h3>
+        <p><strong>Keep:</strong> An understandable path for handling exceptions. <strong>Challenge:</strong> The 30% fewer clicks and faster resolution claims have no established baseline or test; recommendations and automatic notifications are proposed, not proven capabilities.</p>
+      </article>
+      <article>
+        <h3>3 · Voice-led delivery journey</h3>
+        <p><strong>Keep:</strong> Fast access to route and delivery actions. <strong>Challenge:</strong> Voice is a solution hypothesis, not a demonstrated need. Noise, language, privacy, accessibility and driving safety require testing; photo capture and enterprise proof requirements cannot be assumed away.</p>
+      </article>
+      <article>
+        <h3>4 · Dependable route after disruption</h3>
+        <p><strong>Keep:</strong> Offline access, crash recovery and clear confirmation, with benefits labeled as hypotheses. <strong>Challenge:</strong> Recovery should be possible throughout the journey; locally saved information may be stale and cannot confirm an unseen route change.</p>
+      </article>
+    </div>
+
+    <h2>Evidence and open decisions</h2>
+    <p class="note">The <a href="ai-synthesis.md">AI synthesis</a> reports buried actions (BUG-2079), multi-screen delivery completion (BUG-2055), reassignments delayed 8–15 minutes (BUG-2044), status delays of 20–60 minutes (BUG-2072), and offline, crash and photo-upload failures (BUG-2050, BUG-2031, BUG-2061). It does not establish a five-second target, a 30% reduction or voice as the preferred solution.</p>
+    <div class="questions">
+      <strong>Validate with drivers and dispatchers</strong>
+      <ul>
+        <li>What proof, confirmation and exception steps are mandatory for each delivery?</li>
+        <li>What should both roles see when a driver is offline, a change is unacknowledged, or an upload fails?</li>
+        <li>How should conflicting route changes and retried uploads be resolved without duplicate records?</li>
+        <li>Which improvement matters most, and what baseline and guardrails would demonstrate it?</li>
+      </ul>
+    </div>
+    <p class="note">This complements the <a href="journey-map.html">fleet dispatcher journey</a>, which remains the primary persona for the exercise. Neither journey describes functionality already delivered.</p>
+  </main>
+</body>
+</html>

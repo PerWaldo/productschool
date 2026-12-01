@@ -59,9 +59,11 @@ _Read your hook back as a skeptical stakeholder. If you don't feel the urgency, 
 | Is the moment of misery systemic, or just an edge case? | Several core workflows and both roles are affected in the research, but prevalence across the customer base is not yet known. |
 | Does the value proposition actually remove the obstacle? | It targets reliability and ease in specific shared workflows; the focal workflow and results still need testing. |
 
-## 7. Finalized hypothesis _(complete in Module 3)_
+## 7. Module 3 working hypothesis
 
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
+> Based on reports of frontline complexity and manual workarounds, and the exercise data showing coordinator compliance checks take 14.6 minutes on average versus a 3-minute benchmark and score 2.2/5 for satisfaction, I believe that simplifying the compliance-check workflow for fleet dispatchers will reduce the time required to complete it by **50% versus a comparable control**, without increasing the audited compliance error rate. After a **four-week pilot**, I will make a go/no-go decision if the agreed minimum sample and precision requirements are met.
+
+The original hook above remains the Module 1 starting point. Module 3's quantitative evidence prompted a working pivot to compliance; synchronization remains a separate opportunity. The target, pilot design and compliance-specific user friction still require validation. See [Hypothesis & Success Metrics](../03-analytics/hypothesis-and-metrics.md) for the reflections and decision rule.
 
 ## Link to full artifact
 

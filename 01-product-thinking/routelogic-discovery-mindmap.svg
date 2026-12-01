@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1480" viewBox="0 0 1800 1480" role="img" aria-labelledby="title description">
+  <title id="title">RouteLogic Velocity discovery mind map</title>
+  <desc id="description">A strategic discovery brainstorm for drivers and coordinators, including jobs, friction, feature ideas, monetization, retention, and strategic tensions.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #242a30; }
+    .eyebrow { font-size: 15px; font-weight: 700; letter-spacing: 1.8px; fill: #657079; }
+    .title { font-size: 38px; font-weight: 700; }
+    .subtitle { font-size: 19px; fill: #59646c; }
+    .section { fill: #f7f8f6; stroke: #dce2dc; stroke-width: 1.5; }
+    .heading { font-size: 21px; font-weight: 700; }
+    .small { font-size: 15px; fill: #5d686e; }
+    .card { fill: #fff3bd; }
+    .card-title { font-size: 16px; font-weight: 700; }
+    .body { font-size: 15px; }
+    .tension { fill: #fbdce4; }
+    .tension-title { font-size: 15px; font-weight: 700; fill: #913653; }
+    .tension-text { font-size: 15px; fill: #683b4a; }
+    .center { fill: #ffdabd; stroke: #efb88e; stroke-width: 1.5; }
+    .center-title { font-size: 23px; font-weight: 700; }
+    .center-subtitle { font-size: 17px; fill: #6a4b39; }
+    .connector { fill: none; stroke: #aeb8b3; stroke-width: 2; }
+    .dot { fill: #aeb8b3; }
+    .label { font-size: 15px; font-weight: 700; fill: #4a5750; }
+  </style>
+  <rect width="1800" height="1480" fill="#ffffff"/>
+  <text x="40" y="43" class="eyebrow">DISCOVERY SPRINT · BRAINSTORM</text>
+  <text x="40" y="92" class="title">RouteLogic Velocity</text>
+  <text x="40" y="123" class="subtitle">Win back the frontline without losing enterprise capability</text>
+  <rect x="1295" y="48" width="17" height="17" rx="4" class="card"/>
+  <text x="1321" y="62" class="small">Ideas / evidence</text>
+  <rect x="1470" y="48" width="17" height="17" rx="4" class="tension"/>
+  <text x="1496" y="62" class="small">Strategic tension</text>
+  <rect x="1654" y="48" width="17" height="17" rx="4" class="center"/>
+  <text x="1680" y="62" class="small">Initiative</text>
+
+  <!-- The connectors sit behind the grouped branches. -->
+  <path class="connector" d="M 560 458 H 520 V 320 H 500"/>
+  <path class="connector" d="M 560 480 H 520 V 870 H 500"/>
+  <path class="connector" d="M 880 458 H 910 V 370 H 940"/>
+  <path class="connector" d="M 880 480 H 910 V 1030 H 940"/>
+  <path class="connector" d="M 720 510 V 550"/>
+  <path class="connector" d="M 720 420 V 390"/>
+  <circle cx="500" cy="320" r="4" class="dot"/>
+  <circle cx="500" cy="870" r="4" class="dot"/>
+  <circle cx="940" cy="370" r="4" class="dot"/>
+  <circle cx="940" cy="1030" r="4" class="dot"/>
+
+  <!-- Jobs -->
+  <rect x="40" y="165" width="460" height="420" rx="15" class="section"/>
+  <text x="60" y="201" class="heading">1 · Core jobs to be done</text>
+  <rect x="60" y="220" width="420" height="91" rx="9" class="card"/>
+  <text x="76" y="244" class="card-title">Driver · complete the route</text>
+  <text x="76" y="266" class="body">
+    <tspan x="76">Know the next stop and any changes;</tspan>
+    <tspan x="76" dy="20">deliver and capture proof, even offline.</tspan>
+  </text>
+  <rect x="60" y="324" width="420" height="91" rx="9" class="card"/>
+  <text x="76" y="348" class="card-title">Coordinator · keep work moving</text>
+  <text x="76" y="370" class="body">
+    <tspan x="76">See trustworthy status, reassign work</tspan>
+    <tspan x="76" dy="20">and resolve exceptions quickly.</tspan>
+  </text>
+  <rect x="60" y="428" width="420" height="70" rx="9" class="card"/>
+  <text x="76" y="452" class="card-title">Shared · maintain a reliable record</text>
+  <text x="76" y="474" class="body">Keep delivery information accurate and visible.</text>
+  <rect x="60" y="511" width="420" height="55" rx="9" class="tension"/>
+  <text x="76" y="532" class="tension-title">TENSION · speed vs. control</text>
+  <text x="76" y="552" class="tension-text">Can fast delivery capture meet enterprise rules?</text>
+
+  <!-- Friction -->
+  <rect x="40" y="610" width="460" height="654" rx="15" class="section"/>
+  <text x="60" y="646" class="heading">2 · Friction in today's behavior</text>
+  <rect x="60" y="665" width="420" height="79" rx="9" class="card"/>
+  <text x="76" y="689" class="card-title">Buried actions · BUG-2055 / 2079</text>
+  <text x="76" y="711" class="body">
+    <tspan x="76">Mark Delivered takes 3 taps across 3 screens;</tspan>
+    <tspan x="76" dy="20">drivers may text dispatch instead.</tspan>
+  </text>
+  <rect x="60" y="756" width="420" height="79" rx="9" class="card"/>
+  <text x="76" y="780" class="card-title">Driver app reliability · BUG-2031 / 2050</text>
+  <text x="76" y="802" class="body">
+    <tspan x="76">Large routes can crash on Android 12/13;</tspan>
+    <tspan x="76" dy="20">stop lists do not load offline.</tspan>
+  </text>
+  <rect x="60" y="847" width="420" height="79" rx="9" class="card"/>
+  <text x="76" y="871" class="card-title">Silent photo failures · BUG-2061</text>
+  <text x="76" y="893" class="body">
+    <tspan x="76">Proof-of-delivery uploads may fail on weak signal</tspan>
+    <tspan x="76" dy="20">without confirmation or a retry queue.</tspan>
+  </text>
+  <rect x="60" y="938" width="420" height="79" rx="9" class="card"/>
+  <text x="76" y="962" class="card-title">Stale information · BUG-2044 / 2072</text>
+  <text x="76" y="984" class="body">
+    <tspan x="76">Reassignments: 8–15 min; dashboard updates:</tspan>
+    <tspan x="76" dy="20">20–60 min. Drivers may follow old routes.</tspan>
+  </text>
+  <rect x="60" y="1029" width="420" height="79" rx="9" class="card"/>
+  <text x="76" y="1053" class="card-title">Workarounds undermine trust · UXR-12</text>
+  <text x="76" y="1075" class="body">
+    <tspan x="76">Texts, screenshots and paper fill gaps;</tspan>
+    <tspan x="76" dy="20">5 of 7 focus-group participants kept manifests.</tspan>
+  </text>
+  <rect x="60" y="1120" width="420" height="55" rx="9" class="card"/>
+  <text x="76" y="1143" class="card-title">Route context · BUG-2068</text>
+  <text x="76" y="1164" class="body">Suggestions can miss closures and access rules.</text>
+  <rect x="60" y="1188" width="420" height="56" rx="9" class="tension"/>
+  <text x="76" y="1209" class="tension-title">TENSION · usability vs. reliability</text>
+  <text x="76" y="1229" class="tension-text">Which problem should be solved first?</text>
+
+  <!-- Central initiative and cross-cutting tension -->
+  <rect x="540" y="220" width="360" height="170" rx="15" class="section"/>
+  <text x="560" y="254" class="heading">Cross-cutting</text>
+  <rect x="560" y="270" width="320" height="99" rx="9" class="tension"/>
+  <text x="576" y="294" class="tension-title">TENSION · buyer vs. user</text>
+  <text x="576" y="316" class="tension-text">
+    <tspan x="576">Buyers need enterprise control;</tspan>
+    <tspan x="576" dy="20">frontline users need speed.</tspan>
+    <tspan x="576" dy="20">Whose needs shape the default?</tspan>
+  </text>
+  <rect x="560" y="420" width="320" height="90" rx="12" class="center"/>
+  <text x="720" y="457" text-anchor="middle" class="center-title">RouteLogic Velocity</text>
+  <text x="720" y="484" text-anchor="middle" class="center-subtitle">Discovery sprint</text>
+
+  <!-- Retention -->
+  <rect x="540" y="550" width="360" height="630" rx="15" class="section"/>
+  <text x="560" y="585" class="heading">5 · Retention risks</text>
+  <text x="560" y="607" class="small">Risks and possible responses to test</text>
+  <rect x="560" y="625" width="320" height="91" rx="9" class="card"/>
+  <text x="576" y="649" class="card-title">Drivers stop trusting the app</text>
+  <text x="576" y="671" class="body">
+    <tspan x="576">→ Improve recovery, offline access</tspan>
+    <tspan x="576" dy="20">and visible upload confirmation.</tspan>
+  </text>
+  <rect x="560" y="728" width="320" height="91" rx="9" class="card"/>
+  <text x="576" y="752" class="card-title">Workarounds become permanent</text>
+  <text x="576" y="774" class="body">
+    <tspan x="576">→ Test status freshness and track</tspan>
+    <tspan x="576" dy="20">whether external handoffs decrease.</tspan>
+  </text>
+  <rect x="560" y="831" width="320" height="91" rx="9" class="card"/>
+  <text x="576" y="855" class="card-title">Enterprise adoption stays low</text>
+  <text x="576" y="877" class="body">
+    <tspan x="576">→ Measure task completion by role;</tspan>
+    <tspan x="576" dy="20">test onboarding and findability.</tspan>
+  </text>
+  <rect x="560" y="934" width="320" height="91" rx="9" class="card"/>
+  <text x="576" y="958" class="card-title">Power users lose needed depth</text>
+  <text x="576" y="980" class="body">
+    <tspan x="576">→ Test simplified role-based flows</tspan>
+    <tspan x="576" dy="20">without removing critical capabilities.</tspan>
+  </text>
+  <rect x="560" y="1037" width="320" height="91" rx="9" class="card"/>
+  <text x="576" y="1061" class="card-title">Renewal risk remains unclear</text>
+  <text x="576" y="1083" class="body">
+    <tspan x="576">→ Validate affected accounts, timing</tspan>
+    <tspan x="576" dy="20">and causes with customer teams.</tspan>
+  </text>
+  <text x="560" y="1155" class="small">Responses are proposals, not proven outcomes.</text>
+
+  <!-- Features -->
+  <rect x="940" y="165" width="820" height="640" rx="15" class="section"/>
+  <text x="960" y="201" class="heading">3 · Feature ideas: impact vs. effort</text>
+  <text x="960" y="226" class="small">Relative hypotheses to validate with users and engineering—not a committed roadmap</text>
+  <text x="960" y="260" class="label">HIGH IMPACT · LOWER EFFORT</text>
+  <text x="1360" y="260" class="label">HIGH IMPACT · HIGHER EFFORT</text>
+  <rect x="960" y="274" width="380" height="62" rx="9" class="card"/>
+  <text x="976" y="298" class="card-title">Surface common actions</text>
+  <text x="976" y="319" class="body">Put Start Route and Mark Delivered in reach.</text>
+  <rect x="960" y="347" width="380" height="62" rx="9" class="card"/>
+  <text x="976" y="371" class="card-title">Show upload status</text>
+  <text x="976" y="392" class="body">Make pending and failed uploads visible.</text>
+  <rect x="1360" y="274" width="380" height="62" rx="9" class="card"/>
+  <text x="1376" y="298" class="card-title">Reliable offline operation</text>
+  <text x="1376" y="319" class="body">Store stop lists and queue proof uploads.</text>
+  <rect x="1360" y="347" width="380" height="62" rx="9" class="card"/>
+  <text x="1376" y="371" class="card-title">Faster, dependable synchronization</text>
+  <text x="1376" y="392" class="body">Keep route changes and statuses current.</text>
+  <rect x="1360" y="420" width="380" height="62" rx="9" class="card"/>
+  <text x="1376" y="444" class="card-title">Fix large-route crashes</text>
+  <text x="1376" y="465" class="body">Investigate Android stability and recovery.</text>
+  <text x="960" y="523" class="label">LOWER / UNCERTAIN IMPACT · LOWER EFFORT</text>
+  <text x="1360" y="523" class="label">LOWER / UNCERTAIN IMPACT · HIGHER EFFORT</text>
+  <rect x="960" y="537" width="380" height="62" rx="9" class="card"/>
+  <text x="976" y="561" class="card-title">Reopenable onboarding and help</text>
+  <text x="976" y="582" class="body">Help users find infrequent actions.</text>
+  <rect x="1360" y="537" width="380" height="62" rx="9" class="card"/>
+  <text x="1376" y="561" class="card-title">Dynamic routing with local context</text>
+  <text x="1376" y="582" class="body">Incorporate closures and saved overrides.</text>
+  <rect x="1360" y="610" width="380" height="62" rx="9" class="card"/>
+  <text x="1376" y="634" class="card-title">Broader role-based redesign</text>
+  <text x="1376" y="655" class="body">Tailor the suite to each frontline role.</text>
+  <rect x="960" y="698" width="780" height="82" rx="9" class="tension"/>
+  <text x="976" y="723" class="tension-title">TENSION · visible quick wins vs. foundational investment</text>
+  <text x="976" y="746" class="tension-text">
+    <tspan x="976">Easier navigation could help now, but will not resolve stale data or lost work.</tspan>
+    <tspan x="976" dy="20">Validate whether proposed “quick wins” are actually quick.</tspan>
+  </text>
+
+  <!-- Monetization -->
+  <rect x="940" y="830" width="820" height="434" rx="15" class="section"/>
+  <text x="960" y="866" class="heading">4 · Monetization paths and trade-offs</text>
+  <text x="960" y="889" class="small">Commercial options to explore; willingness to pay is unvalidated</text>
+  <rect x="960" y="907" width="380" height="99" rx="9" class="card"/>
+  <text x="976" y="932" class="card-title">Included in existing subscription</text>
+  <text x="976" y="954" class="body">
+    <tspan x="976">+ May support adoption and renewals</tspan>
+    <tspan x="976" dy="20">− No direct incremental revenue</tspan>
+  </text>
+  <rect x="1360" y="907" width="380" height="99" rx="9" class="card"/>
+  <text x="1376" y="932" class="card-title">Premium frontline tier</text>
+  <text x="1376" y="954" class="body">
+    <tspan x="1376">+ Potential upsell</tspan>
+    <tspan x="1376" dy="20">− May look like charging to fix basics</tspan>
+  </text>
+  <rect x="960" y="1018" width="380" height="99" rx="9" class="card"/>
+  <text x="976" y="1043" class="card-title">Per active driver / usage</text>
+  <text x="976" y="1065" class="body">
+    <tspan x="976">+ Revenue scales with usage</tspan>
+    <tspan x="976" dy="20">− Cost uncertainty may inhibit adoption</tspan>
+  </text>
+  <rect x="1360" y="1018" width="380" height="99" rx="9" class="card"/>
+  <text x="1376" y="1043" class="card-title">Enterprise coordination package</text>
+  <text x="1376" y="1065" class="body">
+    <tspan x="1376">+ Bundle advanced operational value</tspan>
+    <tspan x="1376" dy="20">− More packaging and sales complexity</tspan>
+  </text>
+  <rect x="960" y="1132" width="780" height="76" rx="9" class="tension"/>
+  <text x="976" y="1157" class="tension-title">TENSION · renewal protection vs. new revenue</text>
+  <text x="976" y="1180" class="tension-text">What is a baseline expectation, and what is differentiated enough to charge for?</text>
+  <text x="960" y="1237" class="small">Validate buyer value alongside driver and coordinator outcomes.</text>
+
+  <line x1="40" y1="1310" x2="1760" y2="1310" stroke="#e0e5e0"/>
+  <text x="40" y="1343" class="label">DISCOVERY PRIORITIES</text>
+  <text x="40" y="1372" class="body">1  Which shared workflow creates the most consequential friction?     2  Which failure drives workarounds?     3  How widespread is the problem?</text>
+  <text x="40" y="1401" class="body">4  What is the actual link to renewal risk?     5  What do buyers consider basic versus worth paying for?</text>
+  <text x="40" y="1443" class="small">Source: 02-discovery/ai-synthesis.md · Findings are reported in the synthesis; estimates, feature ideas and commercial paths are hypotheses.</text>
+</svg>

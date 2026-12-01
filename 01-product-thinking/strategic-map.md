@@ -4,6 +4,12 @@
 > Do the lab in the **Module 1 · Exercise 1 Guide** (linked from the Module 1 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
 > It's the discovery groundwork behind your `problem-hook.md`.
 
+## RouteLogic Velocity discovery mind map
+
+![RouteLogic Velocity discovery mind map](routelogic-discovery-mindmap.svg)
+
+The map is a working brainstorm based on the [AI synthesis](../02-discovery/ai-synthesis.md). Feature rankings, monetization paths and proposed responses are hypotheses to validate.
+
 ## Responses
 
 - **Feature with no strategic answer (why is this a 12-week priority?):** _(not filled in)_

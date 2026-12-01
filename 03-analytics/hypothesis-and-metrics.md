@@ -78,6 +78,28 @@ The guide describes compliance and scheduling as the lowest-rated frontline clus
 
 **Implication for discovery:** The existing dispatcher journey describes route reassignment and status, not the compliance workflow. Before treating a specific solution as validated, investigate how coordinators complete compliance checks, where time is spent and which workarounds they use.
 
+## Exercise elements: coordinator compliance
+
+| Element | Working answer | What still needs validation |
+|---|---|---|
+| Qualitative evidence | A fleet dispatcher reports that delayed route reassignments lead the team to use a WhatsApp group as the "real system" (UXR-02). Another reports not trusting the status board because updates lag (UXR-09). | These original observations concern synchronization, not compliance checks. The supplied research contains no compliance-specific moment of misery; seek additional evidence or interview coordinators. |
+| Quantitative evidence | The exercise reports 14.6 minutes on average to log compliance checks versus a 3-minute benchmark; coordinator Compliance CSAT is 2.2/5. | Confirm the population, timing boundaries and benchmark comparability. |
+| Persona | A fleet dispatcher/coordinator responsible for completing required compliance checks while keeping operations moving. | Confirm that this role performs the checks in the target accounts and understand their goal and actual workflow. |
+| Problem to solve | Coordinators spend substantial time logging required compliance checks, creating a potential administrative burden. | Identify which steps cause the delay and whether work is shifted outside the product. |
+| Strategic outcome | Coordinators spend less time completing checks without compromising record quality; reduced administrative burden may support customer confidence and retention. | Establish whether time saved translates into valued outcomes and whether compliance friction influences renewal decisions. |
+| Primary success metric | Average completion time for the eligible compliance workflow, targeted at 50% lower in the pilot than in a comparable control. | Confirm the workflow unit, eligibility, timing method, baseline and interpretation of the target. |
+| Guardrail | Audited compliance error rate must not increase versus the comparable control; completeness is an additional proposed guardrail. | Define audit criteria, eligible records, completeness threshold and statistical decision rule. |
+| Decision window | Proposed four-week pilot, followed by go, pivot or inconclusive decision. | Predefine the minimum sample, precision and comparison design; four weeks alone is not sufficient evidence. |
+
+### Questions for compliance discovery
+
+1. Walk through the last compliance check you completed: what triggered it, and what did you do from start to finish?
+2. Which steps involve waiting, repeated entry, finding information or checking another system? How often does each happen?
+3. If you cannot complete a check in RouteLogic, what do you do instead, and how is the final record reconciled?
+4. What information and approvals are mandatory, and what happens if a record is incomplete or wrong?
+
+Capture observed behavior and exact participant quotes separately from interpretations. Do not treat answers to these questions as established facts until they have been collected. The original research notes and bug reports shared by the user confirm the dispatch and driver evidence, but do not describe the coordinator compliance-check workflow.
+
 ## Working product hypothesis
 
 > Based on reports of frontline complexity and manual workarounds, and the exercise data showing coordinator compliance checks take 14.6 minutes on average versus a 3-minute benchmark and score 2.2/5 for satisfaction, I believe that simplifying the compliance-check workflow for fleet dispatchers will reduce the time required to complete it by **50% versus a comparable control**, without increasing the audited compliance error rate. After a **four-week pilot**, I will make a go/no-go decision if the agreed minimum sample and precision requirements are met.
@@ -99,6 +121,8 @@ The qualitative synthesis describes overall frontline complexity and workarounds
 
 Calculate the time reduction as `(control average − pilot average) / control average × 100`. The exercise reports 14.6 minutes as an **average**, not a median: confirm its population, time boundaries and comparability before using it as a pilot baseline. Define workflow start and end, eligible coordinators, audit criteria, comparison groups and handling of incomplete checks before measurement. The exercise's 48% funnel figure uses the starting workflow group as its denominator and should not be assumed to be the pilot's compliance completion rate.
 
+**Measurement design to agree before launch:** Identify eligible workflows independently of successful in-app completion; specify whether the timing unit is a daily sequence, an individual check or another unit. Record starts, completed and incomplete attempts, waiting and interruptions consistently across pilot and control; report incomplete attempts separately so they cannot make the average appear faster by disappearing from it. Define a consistent, independently audited sample of eligible records for both groups.
+
 The colleague's proposed **5,000 completed stops** is a sample-planning figure to investigate, not an established number of compliance checks. Determine how stops map to eligible checks and how many dispatchers and accounts they represent; account for repeated observations and any account-level clustering when assessing sample size and uncertainty. Set a minimum sample based on the primary metric and error-rate guardrail before starting.
 
 Track churn as a longer-term business outcome, not a four-week go/no-go metric. Define how to collect Compliance CSAT and Core Dispatch CSAT and assess whether sufficient responses can be obtained within the pilot.
@@ -109,7 +133,7 @@ Track churn as a longer-term business outcome, not a four-week go/no-go metric. 
 - **Pivot:** With sufficient evidence, the time target is missed or the audited error rate increases; investigate and revise the workflow.
 - **Inconclusive:** Sample size, measurement quality or statistical uncertainty prevents a reliable decision. Continue learning rather than treating missing evidence as success.
 
-Agree the audit method, minimum sample, completeness threshold, acceptable uncertainty and how the guardrail will be assessed **before** the pilot. No sample size or precision threshold is established yet. An observed absence of errors or a non-significant difference alone does not establish that the error rate has not increased.
+Agree the audit method, minimum sample, completeness threshold, acceptable uncertainty and how the guardrail will be assessed **before** the pilot. For the currently proposed zero-increase guardrail, a pre-specified upper confidence bound on the pilot-minus-control error-rate difference at or below zero is one possible stringent decision rule; confirm the confidence level and feasibility in advance. If the bound remains above zero, the guardrail has not passed: distinguish evidence of an increase from an inconclusive result. No sample size or precision threshold is established yet. An observed absence of errors or a non-significant difference alone does not establish that the error rate has not increased.
 
 ## Key learning
 
@@ -117,12 +141,13 @@ The original hook centered on unreliable dispatch synchronization. The quantitat
 
 ## Driver perspective: independent first draft
 
-This is a separate exploratory hypothesis, not a replacement for the selected dispatcher compliance hypothesis. It is based on the driver journey and the same three exercise snapshots, before seeing the user's proposed outcome.
+This is a separate exploratory hypothesis, not a replacement for the selected dispatcher compliance hypothesis. The initial hypothesis was drafted before seeing the user's proposed outcome; the evidence below incorporates the subsequently shared original research.
 
 ### Persona and existing evidence
 
 - **Role and goal:** Delivery driver who needs to complete stops and retain a reliable record while following current route instructions.
-- **Moment of misery:** Marking a stop delivered takes three taps across three screens (BUG-2055; UXR-01); proof-of-delivery photos can fail silently on weak signal (BUG-2061; UXR-07). Drivers may text dispatch or keep paper backups. These observations describe related problems but do not establish that the same driver experiences both at every stop.
+- **Moment of misery:** Diego, a delivery driver, says: “To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead.” (UXR-01; see also BUG-2055).
+- **Related reliability issue:** Proof-of-delivery photos can fail silently on weak signal (BUG-2061; UXR-07). The original bug report estimates approximately 35% failure under weak-signal conditions; its sample and denominator need confirmation. These observations describe related problems but do not establish that the same driver experiences both at every stop.
 - **Current workaround:** The synthesis reports texts, screenshots and paper manifests. Five of seven focus-group participants kept paper manifests as backup (UXR-12); the sample does not establish customer-wide prevalence.
 
 ### Reconcile the three snapshots
@@ -150,7 +175,7 @@ The user's proposal focuses on a one-tap stop-completion and compliance-proof fl
 | Topic | Shared ground | Difference or question to resolve |
 |---|---|---|
 | Driver problem | Both address cumbersome stop completion and manual workarounds. | The independent draft also emphasizes silently failed proof uploads; confirm whether delivery proof and the compliance checks in the exercise are the same workflow. |
-| Evidence | Three taps across three screens and texting dispatch are reported (UXR-01; BUG-2055); driver Compliance CSAT is 2.8/5. | The available synthesis does not include Diego's exact quote or verify the rainy-doorstep detail. Treat the persona and scenario as illustrative unless the original interview confirms them. |
+| Evidence | The supplied original notes confirm Diego's rainy-doorstep quote, three-screen flow and texting workaround (UXR-01; BUG-2055); driver Compliance CSAT is 2.8/5. | Diego's quote concerns stop completion, not necessarily the compliance checks measured in the exercise. |
 | Primary outcome | Both aim for reliable in-app completion. | The user's proposed primary metric is median compliance-check time; the independent draft proposes the share of eligible delivery attempts with a complete, server-confirmed record. Decide which outcome represents the driver problem best. |
 | Time target | A 50% reduction is a possible ambition to test. | The guide reports **14.6 minutes as an average for coordinators**, not a driver median. A driver baseline is needed before projecting driver time savings or applying that target. |
 | Solution | A simpler completion flow may reduce effort. | One tap is a proposed design, not validated; required proof and compliance steps may make a single tap inappropriate. |

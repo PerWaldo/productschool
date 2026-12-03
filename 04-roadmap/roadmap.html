@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RouteLogic Velocity — Compliance roadmap</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, sans-serif; color: #e8eef5; background: #0c1118; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1500px; margin: auto; padding: 28px 32px 48px; }
+    h1 { margin: 8px 0; font-size: clamp(26px, 3vw, 38px); letter-spacing: -.03em; }
+    h2 { font-size: 19px; margin: 0 0 6px; }
+    p { line-height: 1.5; }
+    .eyebrow { color: #91a6b9; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .subtitle, .note { color: #aab9c8; }
+    .anchors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
+    .anchor, .lane, .caution { padding: 16px; border: 1px solid #354555; border-radius: 10px; background: #151e29; }
+    .anchor strong { display: block; color: #8bc7ff; font-size: 12px; text-transform: uppercase; letter-spacing: .07em; }
+    .anchor p { margin: 7px 0 0; font-size: 14px; }
+    .lanes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; }
+    .lane { border-top: 4px solid var(--accent); min-width: 0; }
+    .lane h2 { color: var(--accent); }
+    .lane > p { min-height: 38px; margin: 0 0 14px; color: #aab9c8; font-size: 13px; }
+    details { margin: 8px 0; background: #1d2a37; border: 1px solid #405265; border-radius: 8px; }
+    summary { padding: 12px; cursor: pointer; font-weight: 700; line-height: 1.35; }
+    summary span { color: #a8b7c5; display: block; font-size: 12px; font-weight: 500; margin: 5px 0 0 18px; }
+    details p { padding: 0 12px 12px; margin: 0; font-size: 13px; color: #d3dee8; }
+    .caution { margin-top: 18px; border-color: #785f39; background: #2a231b; }
+    .caution h2 { color: #ffc078; }
+    .caution p { margin-bottom: 0; font-size: 14px; }
+    a { color: #95cdff; }
+    summary:focus-visible, a:focus-visible { outline: 3px solid #ffcf69; outline-offset: 3px; }
+    @media (max-width: 1000px) { .lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 650px) {
+      main { padding: 20px 16px 36px; }
+      .anchors, .lanes { grid-template-columns: 1fr; }
+      .lane > p { min-height: 0; }
+    }
+    @media print {
+      :root { color-scheme: light; color: #17212b; background: white; }
+      main { max-width: none; padding: 0; }
+      .anchors, .lanes { gap: 6px; }
+      .anchor, .lane, .caution, details { background: white; color: #17212b; border-color: #a9b5c2; }
+      .anchor strong, .lane h2, .eyebrow, .subtitle, .note, .lane > p, summary span, details p, .caution h2 { color: #17212b; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">RouteLogic Velocity · Module 4 · Lab 1</div>
+    <h1>Less time on compliance, without compromising quality</h1>
+    <p class="subtitle">Working draft · Select a feature to see its rationale. Scores and sequence require user, engineering and compliance review.</p>
+
+    <section class="anchors" aria-label="Strategic anchors">
+      <div class="anchor"><strong>Persona &amp; problem</strong><p>Fleet coordinators spend a reported average of 14.6 minutes logging compliance checks. The causes need discovery.</p></div>
+      <div class="anchor"><strong>Success metric</strong><p>Target 50% lower average completion time than a comparable control in a proposed four-week pilot.</p></div>
+      <div class="anchor"><strong>Guardrail</strong><p>No increase in audited compliance errors; also monitor completeness, workflow completion and Core Dispatch satisfaction.</p></div>
+    </section>
+
+    <section class="lanes" aria-label="Roadmap lanes">
+      <div class="lane" style="--accent:#8ed4a1">
+        <h2>Now</h2><p>Candidate for the pilot; feasibility must be checked.</p>
+        <details><summary>B1 · One-Click Compliance Checklist<span>Value 5 / Effort 2 · Quick win</span></summary><p>A narrow, reviewable prefilled checklist directly targets check time. Low effort assumes reliable existing data and rules; validate this and required safeguards before committing.</p></details>
+      </div>
+      <div class="lane" style="--accent:#8bc7ff">
+        <h2>Next</h2><p>A conditional larger bet, not a commitment.</p>
+        <details><summary>B2 · Smart Daily Report Auto-Fill<span>Value 4 / Effort 4 · Major project</span></summary><p>Potentially valuable only if the daily report overlaps with the measured compliance work. Confirm that relationship, accuracy and integration effort before proceeding.</p></details>
+      </div>
+      <div class="lane" style="--accent:#e7c37a">
+        <h2>Later</h2><p>Lower direct impact on the chosen metric.</p>
+        <details><summary>B3 · Shift Handoff Wizard<span>Value 2 / Effort 2 · Fill-in</span></summary><p>A separate handoff opportunity with a reported 6.8-minute gap, but no established impact on compliance-check time.</p></details>
+        <details><summary>B5 · Step Progress Indicator<span>Value 2 / Effort 1 · Fill-in</span></summary><p>May improve orientation, but has no demonstrated effect on the slowest compliance steps.</p></details>
+        <details><summary>B10 · In-App Coordinator Training<span>Value 2 / Effort 2 · Fill-in</span></summary><p>Could help onboarding; the cause of delay and benefit for established users remain unknown.</p></details>
+      </div>
+      <div class="lane" style="--accent:#e9a29e">
+        <h2>Cut from pilot</h2><p>Deprioritized for this outcome, not necessarily forever.</p>
+        <details><summary>B4 · Mobile-First Coordinator Dashboard<span>Value 3 / Effort 5 · Time sink</span></summary><p>A broad dashboard rebuild with uncertain direct impact on compliance-check time.</p></details>
+        <details><summary>B6 · Driver Alert Notifications<span>Value 2 / Effort 3 · Time sink</span></summary><p>Addresses an evidenced route-change handoff problem, not a proven compliance-time cause.</p></details>
+        <details><summary>B7 · Contextual AI ETA Display<span>Value 1 / Effort 4 · Time sink</span></summary><p>Predictive ETA is not directly connected to the selected compliance metric.</p></details>
+        <details><summary>B8 · Fleet Analytics Manager View<span>Value 1 / Effort 4 · Time sink</span></summary><p>Serves managers rather than directly reducing coordinator check time.</p></details>
+        <details><summary>B9 · Compliance Audit Trail Export<span>Value 2 / Effort 3 · Time sink</span></summary><p>Exporting records is distinct from auditing their accuracy or speeding up logging. Confirm legal needs before deferring.</p></details>
+      </div>
+    </section>
+
+    <section class="caution">
+      <h2>Key tension · speed versus reliable records</h2>
+      <p>Prefill must be reviewable and must not silently certify missing or unverified information. Auditability remains necessary even if a separate export is deferred. B1 is a quick win only if its data, rules and safeguards fit the available capacity.</p>
+    </section>
+    <p class="note">Value 1–5 estimates expected impact on compliance time; effort 1–5 is provisional complexity. High value = 4–5; low effort = 1–2. The 50% target is a hypothesis, not a measured result. <a href="roadmap-prd-prototype.md">Read the full scoring and assumptions</a>.</p>
+  </main>
+</body>
+</html>

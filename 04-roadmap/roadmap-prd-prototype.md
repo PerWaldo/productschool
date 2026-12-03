@@ -6,7 +6,7 @@
 
 ## High-level product roadmap
 
-**Lab 1 working draft — open for discussion.** [Open the interactive roadmap](roadmap.html) or view the [roadmap screenshot](roadmap-screenshot.png). The interactive version can also be viewed through [GitHub Pages](https://perwaldo.github.io/productschool/04-roadmap/roadmap.html) after these changes are published.
+**Lab 1 working draft — open for discussion.** [Open the interactive roadmap](roadmap.html) or view the [roadmap screenshot](roadmap-screenshot.png). It is also published on [GitHub Pages](https://perwaldo.github.io/productschool/04-roadmap/roadmap.html).
 
 ### Strategic anchors
 
@@ -56,8 +56,11 @@ The interactive roadmap is a shareable Lab 1 artifact, not proof that any featur
 
 **Proposed B1:** A reviewable checklist with editable prefilled context and explicit decisions for every check. The prototype blocks incomplete entries and highlights issues or unknowns instead of silently approving them. See the [full MoSCoW scope and simplified PRD](prd-and-prototype.md).
 
-_____
+- **Must:** editable, clearly labelled prefilled context; an explicit *verified / issue found / unable to verify* decision for every item, with nothing preselected; a mandatory note for exceptions; a summary that flags follow-ups and is clearly marked as a simulation.
+- **Should / Could:** save a draft and resume; provenance and a durable audit trail; configurable checklists and bulk processing.
+- **Won't now:** real integrations, automatic compliance approval, AI-generated regulatory advice, export or production storage.
+- **Key decision:** explicit review beats automatic approval. Prefilled data is context, not verification.
 
 ## Wireframes / prototype
 
-[Interactive checklist prototype](compliance-checklist-prototype.html) · [Screenshot](compliance-checklist-screenshot.png) · [GitHub Pages version](https://perwaldo.github.io/productschool/04-roadmap/compliance-checklist-prototype.html) after publication. This uses illustrative data and does not save records or determine compliance.
+[Interactive checklist prototype](compliance-checklist-prototype.html) · [Screenshot](compliance-checklist-screenshot.png) · [GitHub Pages version](https://perwaldo.github.io/productschool/04-roadmap/compliance-checklist-prototype.html). This uses illustrative data and does not save records or determine compliance.

@@ -96,5 +96,5 @@ Each check would still require an explicit decision. Exceptions would remain vis
 
 - **Explicit rather than vague:** Prefilled data is context, not verification; every review decision and exception must be visible.
 - **Prototype logic to discuss:** The checklist must handle “unable to verify” separately from “issue found.” Both need follow-up rather than an automatic pass. No user test has yet validated this choice.
-- **Prototype:** [Open locally](compliance-checklist-prototype.html) or view the [screenshot](compliance-checklist-screenshot.png); [GitHub Pages link](https://perwaldo.github.io/productschool/04-roadmap/compliance-checklist-prototype.html) becomes available after publication.
+- **Prototype:** [Open locally](compliance-checklist-prototype.html) or view the [screenshot](compliance-checklist-screenshot.png); [GitHub Pages version](https://perwaldo.github.io/productschool/04-roadmap/compliance-checklist-prototype.html).
 - **Next:** Review with a coordinator, compliance and engineering; replace sample items only after confirming the real workflow, required evidence, source reliability and production controls.
